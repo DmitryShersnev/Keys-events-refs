@@ -1,19 +1,9 @@
 import { useState } from "react";
 
-function List({ lessons }) {
-  const [items, setItems] = useState(lessons);
-  const handleClick = (id) => {
-    const updatedItems = items.map((item) => {
-      if (item.id === id) {
-        return { ...item, name: "!!!" + item.name };
-      }
-      return item;
-    });
-    setItems(updatedItems);
-  };
+function List({ lessons, handleClick }) {
   return (
     <ul>
-      {items.map((item) => {
+      {lessons.map((item) => {
         return (
           <li key={item.id}>
             {item.name}{" "}
